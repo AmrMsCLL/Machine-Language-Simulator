@@ -1,7 +1,13 @@
-# Vole Machine Simulator
+# Vole machine simulator
 
-A simulator for the **Vole machine** — the teaching architecture from Brookshear's
-*Computer Science: An Overview* — written in C++ with no dependencies beyond the standard library.
+![A program of fourteen lines on the left, and on the right the numbers it prints and the registers after it has run](.images/vole.png)
+
+A pretend computer that's small enough to understand completely: 256 bytes of memory, 16 registers and 7 instructions.
+You give it a program in hex, run it, and look inside to see what every byte turned into.
+
+The machine is the **Vole** from Brookshear's *Computer Science: An Overview*. Ahmed Saber and I wrote this one in C++,
+with nothing but the standard library, for the Computer Systems course at the Faculty of Computers and AI, Cairo
+University.
 
 It models the hardware as separate objects rather than one loop: `Memory` owns 256 addressable
 cells, `Register` owns 16 general-purpose registers, `Instructions` decodes and executes, and
@@ -23,7 +29,7 @@ two-digit operand.
 | :----- | :----- | :------------------------------------------------------------- |
 | `1`    | `1RXY` | Load register `R` from memory address `XY`                      |
 | `2`    | `2RXY` | Load register `R` with the immediate value `XY`                 |
-| `3`    | `3RXY` | Store register `R` at address `XY` — `R00` prints to the screen |
+| `3`    | `3RXY` | Store register `R` at address `XY`. Address `00` prints it to the screen |
 | `4`    | `40XY` | Copy register `X` into register `Y`                             |
 | `5`    | `5RXY` | Add registers `X` and `Y` into `R`, two's-complement            |
 | `B`    | `BRXY` | Jump to address `XY` if register `R` equals register 0          |
@@ -33,7 +39,7 @@ Floating-point addition (opcode `6` in the original spec) is not implemented.
 
 ## Build
 
-`main.cpp` includes the other translation units directly, so compile **only** `main.cpp` —
+`main.cpp` includes the other translation units directly, so compile **only** `main.cpp`:
 passing `Implementation/*.cpp` fails with duplicate symbols.
 
 ```sh
@@ -80,4 +86,6 @@ Implementation/   the matching .cpp files, plus main.cpp
 test.txt          example program
 ```
 
-Built for the Computer Systems course at FCAI, Cairo University.
+## Credits
+
+[Amr El-Sheraey](https://github.com/AmrMsCLL) and [Ahmed Mohamed Saber](https://github.com/AHmEeD-SaBER).
